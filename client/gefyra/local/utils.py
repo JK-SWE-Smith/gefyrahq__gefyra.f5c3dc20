@@ -101,24 +101,6 @@ def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional
 
         _file = str(Path(KUBE_CONFIG_DEFAULT_LOCATION).expanduser())
 
-    try:
-        with open(_file, "r") as kubeconfig_file:
-            kubecfg = yaml.safe_load(kubeconfig_file)
-        active_ctx = next(
-            filter(
-                lambda x: x["name"] == kubecfg["current-context"], kubecfg["contexts"]
-            )
-        )
-        if gefyra_connection := active_ctx.get("gefyra"):
-            return gefyra_connection
-        else:
-            return None
-    except Exception as e:  # noqa
-        logger.error(
-            f"Could not load Gefyra --host and --port from kubeconfig due to: {e}"
-        )
-        return None
-
 
 def compose_kubeconfig_for_serviceaccount(
     server: str, ca: str, namespace: str, token: str
