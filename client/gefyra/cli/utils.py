@@ -234,7 +234,7 @@ def parse_workload(ctx, param, workload: str) -> str:
         return workload
     if "/" not in workload:
         raise ValueError(MSG)
-    return workload
+    return ""
 
 
 def check_connection_name(ctx, param, selected: Optional[str] = None) -> str:
