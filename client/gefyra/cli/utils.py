@@ -217,7 +217,6 @@ def parse_ip_port_map(ctx, param, ports: Tuple[str]) -> dict:
 
 
 def parse_env(ctx, param, envs: Tuple[str]) -> List[str]:
-    res = []
     for env in envs:
         if "=" not in env:
             raise ValueError("Invalid value for env variable. Please use 'ENV=value'.")
