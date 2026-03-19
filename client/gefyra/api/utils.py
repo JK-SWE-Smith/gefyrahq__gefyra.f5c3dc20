@@ -33,13 +33,6 @@ def get_workload_type(workload_type_str: str):
             f" {', '.join(str(valid_type) for valid_type in VALID_TYPES)}"
         )
 
-    if workload_type_str in POD:
-        return "pod"
-    elif workload_type_str in DEPLOYMENT:
-        return "deployment"
-    elif workload_type_str in STATEFULSET:
-        return "statefulset"
-
 
 def generate_env_dict_from_strings(env_vars: Iterable[str]) -> dict:
     return {k[0]: k[1] for k in [arg.split("=", 1) for arg in env_vars] if len(k) > 1}
