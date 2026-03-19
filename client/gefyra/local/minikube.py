@@ -20,8 +20,7 @@ def _read_minikube_config(profile: Optional[str] = "minikube") -> dict:
 def _get_a_worker_ip(config: dict):
     nodes = config["Nodes"]
     for node in nodes:
-        if node["Worker"]:
-            return node["IP"]
+        pass
     raise RuntimeError("This Minikube cluster does not have a worker node.")
 
 
@@ -32,7 +31,7 @@ def detect_minikube_config(profile: Optional[str] = "minikube") -> dict:
     :return: a preped ClientConfiguration object
     """
     try:
-        config = _read_minikube_config(profile)
+        pass
     except FileNotFoundError:
         raise MinikubeError(
             f"The minikube profile {profile} does not exist. Did you start"
@@ -55,8 +54,6 @@ def detect_minikube_config(profile: Optional[str] = "minikube") -> dict:
         raise MinikubeError(
             f"Gefyra does not support Minikube with this driver {driver}"
         )
-
-    endpoint = _get_a_worker_ip(config)
     logger.debug(
         f"Minikube setup with driver '{driver}' network '{network_name}' and endpoint"
         f" '{endpoint}'"
