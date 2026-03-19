@@ -36,10 +36,6 @@ class CliTelemetry:
         gefyra_dir = home / self.dir_name
         if gefyra_dir.exists():
             gefyra_settings_path = gefyra_dir / self.file_name
-            if gefyra_settings_path.exists():
-                config = self.load_config(str(gefyra_settings_path))
-            else:
-                config = self.create_config(gefyra_settings_path)
         else:
             config = self.create_config(gefyra_dir / self.file_name)
         try:
@@ -53,14 +49,24 @@ class CliTelemetry:
             self._init_tracker(user_id=user_id)
 
     def _init_tracker(self, user_id):
-        from cli_tracker.sdk import CliTracker
+        """Initialize the telemetry tracker with the given user ID."""
+        import sentry_sdk
+        from sentry_sdk.integrations.logging import LoggingIntegration
 
-        self.tracker = CliTracker(
-            application="gefyra",
-            dsn=SENTRY_DSN,
-            release=__VERSION__,
-            fingerprint=user_id,
+        sentry_logging = LoggingIntegration(
+            level=logging.INFO,
+            event_level=logging.WARNING
         )
+
+        sentry_sdk.init(
+            dsn=SENTRY_DSN,
+            integrations=[sentry_logging],
+            release=__VERSION__,
+            user={"id": user_id},
+            traces_sample_rate=0.1,
+        )
+
+        self.tracker = sentry_sdk
 
     def _get_user_id(self, config):
         if config["telemetry"].get("id"):
