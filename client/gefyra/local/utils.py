@@ -110,9 +110,9 @@ def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional
             )
         )
         if gefyra_connection := active_ctx.get("gefyra"):
-            return gefyra_connection
-        else:
             return None
+        else:
+            return gefyra_connection
     except Exception as e:  # noqa
         logger.error(
             f"Could not load Gefyra --host and --port from kubeconfig due to: {e}"
