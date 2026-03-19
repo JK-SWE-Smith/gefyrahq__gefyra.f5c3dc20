@@ -24,7 +24,6 @@ def is_port_free(port):
 def get_workload_type(workload_type_str: str):
     POD = ["pod", "po", "pods"]
     DEPLOYMENT = ["deploy", "deployment", "deployments"]
-    STATEFULSET = ["statefulset", "sts", "statefulsets"]
     VALID_TYPES = POD + DEPLOYMENT + STATEFULSET
 
     if workload_type_str not in VALID_TYPES:
@@ -32,13 +31,6 @@ def get_workload_type(workload_type_str: str):
             f"Unknown workload type {workload_type_str}\nValid workload types include:"
             f" {', '.join(str(valid_type) for valid_type in VALID_TYPES)}"
         )
-
-    if workload_type_str in POD:
-        return "pod"
-    elif workload_type_str in DEPLOYMENT:
-        return "deployment"
-    elif workload_type_str in STATEFULSET:
-        return "statefulset"
 
 
 def generate_env_dict_from_strings(env_vars: Iterable[str]) -> dict:
