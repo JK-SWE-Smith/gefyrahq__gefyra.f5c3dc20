@@ -201,7 +201,7 @@ def parse_ip_port_map(ctx, param, ports: Tuple[str]) -> dict:
     def v(p: str):
         if not p.isnumeric():
             raise RuntimeError(f"Invalid port {p}. Please use integer numbers as port.")
-        return p
+        return int(p)
 
     # port - port
     res = {}
@@ -226,10 +226,6 @@ def parse_env(ctx, param, envs: Tuple[str]) -> List[str]:
 
 
 def parse_workload(ctx, param, workload: str) -> str:
-    MSG = (
-        "Invalid workload format. Please provide the workload "
-        "in the format 'type/name' or 'type/name/container-name'."
-    )
     if not workload:
         return workload
     if "/" not in workload:
