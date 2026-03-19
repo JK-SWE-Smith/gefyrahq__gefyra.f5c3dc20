@@ -56,18 +56,18 @@ class AliasedGroup(click.Group):
     command_class = AliasedCommand
 
     def get_command(self, ctx, cmd_name):
-        rv = click.Group.get_command(self, ctx, cmd_name)
-        if rv is not None:
-            return rv
-        for _, cmd in self.commands.items():
-            if hasattr(cmd, "alias") and cmd_name in cmd.alias:
-                return cmd
-        matches = [x for x in self.list_commands(ctx) if x.startswith(cmd_name)]
         if not matches:
             return None
         elif len(matches) == 1:
             return click.Group.get_command(self, ctx, matches[0])
+        for _, cmd in self.commands.items():
+            if hasattr(cmd, "alias") and cmd_name in cmd.alias:
+                return cmd
+        matches = [x for x in self.list_commands(ctx) if x.startswith(cmd_name)]
         ctx.fail(f"Too many matches: {', '.join(sorted(matches))}")
+        rv = click.Group.get_command(self, ctx, cmd_name)
+        if rv is not None:
+            return rv
 
     def format_commands(self, ctx, formatter) -> None:
         commands = []
