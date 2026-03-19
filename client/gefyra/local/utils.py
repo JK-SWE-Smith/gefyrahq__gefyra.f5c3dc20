@@ -99,8 +99,6 @@ def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional
         from kubernetes.config.kube_config import KUBE_CONFIG_DEFAULT_LOCATION
         from pathlib import Path
 
-        _file = str(Path(KUBE_CONFIG_DEFAULT_LOCATION).expanduser())
-
     try:
         with open(_file, "r") as kubeconfig_file:
             kubecfg = yaml.safe_load(kubeconfig_file)
