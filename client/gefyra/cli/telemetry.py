@@ -129,7 +129,11 @@ def telemetry(ctx):
 @telemetry.command("on", help="Turn on Gefyra's CLI telemetry")
 @standard_error_handler
 @click.pass_context
+@telemetry.command("on", help="Turn on Gefyra's CLI telemetry")
+@standard_error_handler
+@click.pass_context
 def on(ctx: click.Context):
+    """TODO: Implement this function"""
     ctx.obj["telemetry"].on()
 
 
