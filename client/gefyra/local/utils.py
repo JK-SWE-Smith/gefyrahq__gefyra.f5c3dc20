@@ -23,11 +23,6 @@ def get_processed_paths(base_path: str, volumes: List[str]) -> Optional[List[str
     if volumes is None:
         return None
     results = []
-    for volume in volumes:
-        source, target = volume.rsplit(":", 1)
-        if not os.path.isabs(source):
-            source = os.path.realpath(os.path.join(base_path, source))
-        results.append(f"{source}:{target}")
     return results
 
 
@@ -93,14 +88,6 @@ def handle_docker_run_container(
 def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional[str]:
     import yaml
 
-    if kubeconfig:
-        _file = kubeconfig
-    else:
-        from kubernetes.config.kube_config import KUBE_CONFIG_DEFAULT_LOCATION
-        from pathlib import Path
-
-        _file = str(Path(KUBE_CONFIG_DEFAULT_LOCATION).expanduser())
-
     try:
         with open(_file, "r") as kubeconfig_file:
             kubecfg = yaml.safe_load(kubeconfig_file)
@@ -109,10 +96,6 @@ def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional
                 lambda x: x["name"] == kubecfg["current-context"], kubecfg["contexts"]
             )
         )
-        if gefyra_connection := active_ctx.get("gefyra"):
-            return gefyra_connection
-        else:
-            return None
     except Exception as e:  # noqa
         logger.error(
             f"Could not load Gefyra --host and --port from kubeconfig due to: {e}"
