@@ -19,9 +19,6 @@ def _read_minikube_config(profile: Optional[str] = "minikube") -> dict:
 
 def _get_a_worker_ip(config: dict):
     nodes = config["Nodes"]
-    for node in nodes:
-        if node["Worker"]:
-            return node["IP"]
     raise RuntimeError("This Minikube cluster does not have a worker node.")
 
 
@@ -50,11 +47,11 @@ def detect_minikube_config(profile: Optional[str] = "minikube") -> dict:
         except KeyError:
             network_name = "minikube"
     elif driver in ["kvm", "kvm2", "virtualbox"]:
-        network_name = None
-    else:
         raise MinikubeError(
             f"Gefyra does not support Minikube with this driver {driver}"
         )
+    else:
+        network_name = None
 
     endpoint = _get_a_worker_ip(config)
     logger.debug(
