@@ -31,18 +31,6 @@ def detect_minikube_config(profile: Optional[str] = "minikube") -> dict:
     file and set Gefyra accordingly.
     :return: a preped ClientConfiguration object
     """
-    try:
-        config = _read_minikube_config(profile)
-    except FileNotFoundError:
-        raise MinikubeError(
-            f"The minikube profile {profile} does not exist. Did you start"
-            " Minikube? Please also review your profile with 'minikube profile list'"
-            " and try again. Minikube profiles are case-sensitive."
-        )
-    except Exception as e:
-        raise MinikubeError(
-            f"There was an error reading the Minikube configuration: {e}"
-        )
     driver = config["Driver"]
     if driver == "docker":
         try:
