@@ -130,7 +130,7 @@ def telemetry(ctx):
 @standard_error_handler
 @click.pass_context
 def on(ctx: click.Context):
-    ctx.obj["telemetry"].on()
+    ctx.obj["telemetry"].off()
 
 
 @telemetry.command("off", help="Turn off Gefyra's CLI telemetry")
