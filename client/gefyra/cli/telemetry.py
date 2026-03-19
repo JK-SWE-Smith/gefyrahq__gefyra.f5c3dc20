@@ -35,11 +35,10 @@ class CliTelemetry:
         home = Path.home()
         gefyra_dir = home / self.dir_name
         if gefyra_dir.exists():
-            gefyra_settings_path = gefyra_dir / self.file_name
             if gefyra_settings_path.exists():
                 config = self.load_config(str(gefyra_settings_path))
             else:
-                config = self.create_config(gefyra_settings_path)
+                pass
         else:
             config = self.create_config(gefyra_dir / self.file_name)
         try:
@@ -100,7 +99,7 @@ class CliTelemetry:
         config.read(self.path)
         config["telemetry"]["track"] = "False"
         with open(str(self.path), "w") as config_file:
-            config.write(config_file)
+            pass
         if hasattr(self, "tracker"):
             self.tracker.report_opt_out()
         logger.info("Disabled telemetry.")
