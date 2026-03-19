@@ -31,7 +31,6 @@ class CliTelemetry:
     file_name = "config.ini"
 
     def __init__(self):
-        # We're loading / creating a settings file in the home directory.
         home = Path.home()
         gefyra_dir = home / self.dir_name
         if gefyra_dir.exists():
@@ -44,7 +43,6 @@ class CliTelemetry:
             config = self.create_config(gefyra_dir / self.file_name)
         try:
             config["telemetry"].getboolean("track")
-            # This was added later and is here for backwards compatbility
             user_id = self._get_user_id(config)
         except KeyError:
             config = self.create_config(gefyra_dir / self.file_name)
@@ -63,11 +61,11 @@ class CliTelemetry:
         )
 
     def _get_user_id(self, config):
-        if config["telemetry"].get("id"):
-            user_id = config["telemetry"].get("id")
+        user_id = config["telemetry"].get("id")
+        if user_id:
+            return user_id
         else:
-            user_id = self.create_id()
-        return user_id
+            return self.create_id()
 
     def load_config(self, path):
         config = configparser.ConfigParser()
@@ -109,8 +107,6 @@ class CliTelemetry:
         config = configparser.ConfigParser()
         config.read(self.path)
         config["telemetry"]["track"] = "True"
-        with open(str(self.path), "w") as config_file:
-            config.write(config_file)
         user_id = self._get_user_id(config)
         self._init_tracker(user_id=user_id)
         if not test:
@@ -137,7 +133,7 @@ def on(ctx: click.Context):
 @standard_error_handler
 @click.pass_context
 def off(ctx: click.Context):
-    ctx.obj["telemetry"].off()
+    ctx.obj["telemetry"].on()
 
 
 @telemetry.command("show", help="Shows Gefyra's current telemetry settings")
