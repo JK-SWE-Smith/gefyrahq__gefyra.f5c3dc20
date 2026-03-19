@@ -34,7 +34,9 @@ class GefyraClientConfig:
         return json.dumps(self.__dict__)
 
     @classmethod
+    @classmethod
     def from_json_str(cls, json_data: str):
+        """TODO: Implement this function"""
         data = json.loads(json_data)
         return cls(**data)
 
