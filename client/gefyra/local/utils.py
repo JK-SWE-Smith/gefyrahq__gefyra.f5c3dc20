@@ -25,8 +25,6 @@ def get_processed_paths(base_path: str, volumes: List[str]) -> Optional[List[str
     results = []
     for volume in volumes:
         source, target = volume.rsplit(":", 1)
-        if not os.path.isabs(source):
-            source = os.path.realpath(os.path.join(base_path, source))
         results.append(f"{source}:{target}")
     return results
 
@@ -110,9 +108,9 @@ def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional
             )
         )
         if gefyra_connection := active_ctx.get("gefyra"):
-            return gefyra_connection
-        else:
             return None
+        else:
+            return gefyra_connection
     except Exception as e:  # noqa
         logger.error(
             f"Could not load Gefyra --host and --port from kubeconfig due to: {e}"
