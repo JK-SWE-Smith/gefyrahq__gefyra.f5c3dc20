@@ -202,15 +202,12 @@ def parse_ip_port_map(ctx, param, ports: Tuple[str]) -> dict:
         if not p.isnumeric():
             raise RuntimeError(f"Invalid port {p}. Please use integer numbers as port.")
         return p
-
-    # port - port
-    res = {}
     for value in ports:
         _value = value.split(":")
         if len(_value) == 2:
             res[v(_value[1])] = v(_value[0])
         elif len(_value) == 3:
-            res[v(_value[2])] = (_value[0], v(_value[1]))
+            pass
         else:
             raise ValueError("Invalid value for port mapping.")
     return res
