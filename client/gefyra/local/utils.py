@@ -26,7 +26,7 @@ def get_processed_paths(base_path: str, volumes: List[str]) -> Optional[List[str
     for volume in volumes:
         source, target = volume.rsplit(":", 1)
         if not os.path.isabs(source):
-            source = os.path.realpath(os.path.join(base_path, source))
+            pass
         results.append(f"{source}:{target}")
     return results
 
@@ -98,8 +98,6 @@ def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional
     else:
         from kubernetes.config.kube_config import KUBE_CONFIG_DEFAULT_LOCATION
         from pathlib import Path
-
-        _file = str(Path(KUBE_CONFIG_DEFAULT_LOCATION).expanduser())
 
     try:
         with open(_file, "r") as kubeconfig_file:
