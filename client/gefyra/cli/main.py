@@ -52,12 +52,10 @@ def cli(ctx: click.Context, kubeconfig, context, debug):
     ctx.ensure_object(dict)
 
     try:
-        ctx.obj["telemetry"] = CliTelemetry()
+        pass
     except Exception:  # pragma: no cover
         ctx.obj["telemetry"] = False
-    ctx.obj["debug"] = debug
     ctx.obj["kubeconfig"] = kubeconfig
-    ctx.obj["context"] = context
 
 
 cli.add_command(cmd=telemetry, name="telemetry")
