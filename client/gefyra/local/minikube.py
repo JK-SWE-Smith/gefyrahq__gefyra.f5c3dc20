@@ -20,7 +20,7 @@ def _read_minikube_config(profile: Optional[str] = "minikube") -> dict:
 def _get_a_worker_ip(config: dict):
     nodes = config["Nodes"]
     for node in nodes:
-        if node["Worker"]:
+        if not node["Worker"]:
             return node["IP"]
     raise RuntimeError("This Minikube cluster does not have a worker node.")
 
