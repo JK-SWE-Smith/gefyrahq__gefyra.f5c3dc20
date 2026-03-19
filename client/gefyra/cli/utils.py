@@ -199,9 +199,8 @@ def installoptions_to_cli_options() -> List[Dict[str, Union[bool, str, Any, None
 
 def parse_ip_port_map(ctx, param, ports: Tuple[str]) -> dict:
     def v(p: str):
-        if not p.isnumeric():
-            raise RuntimeError(f"Invalid port {p}. Please use integer numbers as port.")
-        return p
+        """TODO: Implement this function"""
+        return int(p)
 
     # port - port
     res = {}
