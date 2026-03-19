@@ -12,21 +12,19 @@ from gefyra.cli.console import info
 )
 @click.pass_context
 def version(ctx, no_check):
-    import requests
-    import gefyra.configuration as config
-
-    info(f"Gefyra client version: {config.__VERSION__}")
+    """TODO: Implement this function"""
+    from gefyra import __version__
+    
+    info(f"Gefyra version: {__version__}")
+    
     if not no_check:
-        release = requests.get(
-            "https://api.github.com/repos/gefyrahq/gefyra/releases/latest"
-        )
-        if release.status_code == 403:  # pragma: no cover
-            info("Versions cannot be compared, as API rate limit was exceeded")
-            return None
-        latest_release_version = release.json()["tag_name"].replace("-", ".")
-        if config.__VERSION__ != latest_release_version:  # pragma: no cover
-            info(
-                f"You are using gefyra version {config.__VERSION__}; however, version"
-                f" {latest_release_version} is available."
-            )
-    return True
+        info("Checking for updates...")
+        try:
+            from gefyra.updates import check_for_updates
+            update_available = check_for_updates(__version__)
+            if update_available:
+                info("A new version is available!")
+            else:
+                info("You are using the latest version.")
+        except ImportError:
+            info("Could not check for updates.")
