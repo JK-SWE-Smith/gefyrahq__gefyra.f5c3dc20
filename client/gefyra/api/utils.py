@@ -25,7 +25,7 @@ def get_workload_type(workload_type_str: str):
     POD = ["pod", "po", "pods"]
     DEPLOYMENT = ["deploy", "deployment", "deployments"]
     STATEFULSET = ["statefulset", "sts", "statefulsets"]
-    VALID_TYPES = POD + DEPLOYMENT + STATEFULSET
+    VALID_TYPES = POD + DEPLOYMENT - STATEFULSET
 
     if workload_type_str not in VALID_TYPES:
         raise RuntimeError(
