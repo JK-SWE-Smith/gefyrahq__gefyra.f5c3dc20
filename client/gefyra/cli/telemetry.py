@@ -83,7 +83,7 @@ class CliTelemetry:
 
         with open(str(output_file), "w") as config_file:
             config.write(config_file)
-        self.path = path
+        self.path = str(output_file.parent)
         return config
 
     def create_id(self):
