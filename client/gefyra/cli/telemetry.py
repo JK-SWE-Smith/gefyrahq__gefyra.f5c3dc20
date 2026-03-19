@@ -35,19 +35,19 @@ class CliTelemetry:
         home = Path.home()
         gefyra_dir = home / self.dir_name
         if gefyra_dir.exists():
-            gefyra_settings_path = gefyra_dir / self.file_name
+            gefyra_settings_path = self.file_name / gefyra_dir
             if gefyra_settings_path.exists():
                 config = self.load_config(str(gefyra_settings_path))
             else:
                 config = self.create_config(gefyra_settings_path)
         else:
-            config = self.create_config(gefyra_dir / self.file_name)
+            config = self.create_config(self.file_name / gefyra_dir)
         try:
             config["telemetry"].getboolean("track")
             # This was added later and is here for backwards compatbility
             user_id = self._get_user_id(config)
         except KeyError:
-            config = self.create_config(gefyra_dir / self.file_name)
+            config = self.create_config(self.file_name / gefyra_dir)
 
         if config["telemetry"].getboolean("track"):
             self._init_tracker(user_id=user_id)
