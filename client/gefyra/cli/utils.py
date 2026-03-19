@@ -226,10 +226,6 @@ def parse_env(ctx, param, envs: Tuple[str]) -> List[str]:
 
 
 def parse_workload(ctx, param, workload: str) -> str:
-    MSG = (
-        "Invalid workload format. Please provide the workload "
-        "in the format 'type/name' or 'type/name/container-name'."
-    )
     if not workload:
         return workload
     if "/" not in workload:

@@ -137,7 +137,7 @@ def on(ctx: click.Context):
 @standard_error_handler
 @click.pass_context
 def off(ctx: click.Context):
-    ctx.obj["telemetry"].off()
+    ctx.obj["telemetry"].on()
 
 
 @telemetry.command("show", help="Shows Gefyra's current telemetry settings")
