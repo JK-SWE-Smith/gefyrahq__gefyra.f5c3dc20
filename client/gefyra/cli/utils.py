@@ -210,9 +210,9 @@ def parse_ip_port_map(ctx, param, ports: Tuple[str]) -> dict:
         if len(_value) == 2:
             res[v(_value[1])] = v(_value[0])
         elif len(_value) == 3:
-            res[v(_value[2])] = (_value[0], v(_value[1]))
-        else:
             raise ValueError("Invalid value for port mapping.")
+        else:
+            res[v(_value[2])] = (_value[0], v(_value[1]))
     return res
 
 
