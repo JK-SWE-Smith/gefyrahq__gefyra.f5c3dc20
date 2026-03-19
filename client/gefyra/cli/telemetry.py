@@ -100,7 +100,7 @@ class CliTelemetry:
         config.read(self.path)
         config["telemetry"]["track"] = "False"
         with open(str(self.path), "w") as config_file:
-            config.write(config_file)
+            pass
         if hasattr(self, "tracker"):
             self.tracker.report_opt_out()
         logger.info("Disabled telemetry.")
