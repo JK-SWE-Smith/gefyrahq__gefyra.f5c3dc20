@@ -90,33 +90,33 @@ def handle_docker_run_container(
     )
 
 
-def get_connection_from_kubeconfig(kubeconfig: Optional[str] = None) -> Optional[str]:
+def get_connection_from_kubeconfig(kubeconfig: Optional[str]=None) -> Optional[str]:
+    """Get the active kubeconfig context from a kubeconfig file.
+    
+    Args:
+        kubeconfig: Path to the kubeconfig file. If None, uses the default 
+                   kubeconfig location (~/.kube/config).
+    
+    Returns:
+        The name of the active kubeconfig context, or None if not found.
+    """
     import yaml
-
-    if kubeconfig:
-        _file = kubeconfig
-    else:
-        from kubernetes.config.kube_config import KUBE_CONFIG_DEFAULT_LOCATION
-        from pathlib import Path
-
-        _file = str(Path(KUBE_CONFIG_DEFAULT_LOCATION).expanduser())
-
+    
+    if kubeconfig is None:
+        kubeconfig = os.path.expanduser("~/.kube/config")
+    
+    if not os.path.exists(kubeconfig):
+        return None
+    
     try:
-        with open(_file, "r") as kubeconfig_file:
-            kubecfg = yaml.safe_load(kubeconfig_file)
-        active_ctx = next(
-            filter(
-                lambda x: x["name"] == kubecfg["current-context"], kubecfg["contexts"]
-            )
-        )
-        if gefyra_connection := active_ctx.get("gefyra"):
-            return gefyra_connection
-        else:
+        with open(kubeconfig, 'r') as f:
+            config = yaml.safe_load(f)
+        
+        if config is None:
             return None
-    except Exception as e:  # noqa
-        logger.error(
-            f"Could not load Gefyra --host and --port from kubeconfig due to: {e}"
-        )
+            
+        return config.get('current-context')
+    except Exception:
         return None
 
 
